@@ -64,3 +64,7 @@ cargo run --release -p kjerne --features vulkan --bin transkriber -- opptak.m4a 
 - `kjerne/` – motoren: `lyd` (dekoding), `opptak`, `tale` (Whisper), `talere` (talerskilling), `ordbok`, `eksport`, `motor` (hele løpet)
 - `src-tauri/` – skrivebordsprogrammet og lagring på disk
 - `ui/` – grensesnittet, ren HTML/CSS/JS uten byggesteg
+
+## Lisens
+
+[MIT](LICENSE). Modellene og bibliotekene har egne lisenser, se [LISENSER.md](LISENSER.md).

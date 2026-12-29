@@ -1,0 +1,28 @@
+{
+  "navn": "World of Warcraft",
+  "beskrivelse": "Samtale mellom norske spillere under et raid i World of Warcraft.",
+  "talere": [],
+  "termer": [
+    { "term": "World of Warcraft", "feilhort": ["world of warkraft", "world of varkraft", "world of war-kraft", "worlds of warcraft"] },
+    "raid", "dungeon", "Mythic", "Mythic+", "Heroic", "boss", "wipe", "aggro", "adds", "pull", "loot",
+    { "term": "tank", "feilhort": ["tænk"] },
+    { "term": "healer", "feilhort": ["hiler", "hieler", "hiiler"] },
+    { "term": "DPS", "feilhort": ["dipiess", "di pi ess", "d.p.s"] },
+    "cooldown", "interrupt", "dispel", "taunt", "kite", "buff", "debuff", "stack", "proc", "enrage", "cleave", "burst",
+    { "term": "Bloodlust", "feilhort": ["blodlust", "bladlust", "blad lust", "bludelust", "bluder lust", "blu de lust"] },
+    "battle res",
+    { "term": "Paladin", "feilhort": ["palladin"] },
+    "Warlock", "Shaman", "Druid", "Rogue", "Mage", "Priest", "Hunter", "Warrior",
+    { "term": "Death Knight", "feilhort": ["deathnight", "death night", "dethnight"] },
+    "Demon Hunter", "Evoker", "Monk",
+    { "term": "Azeroth", "feilhort": ["aserott", "azerot", "aseroth"] },
+    "Horde", "Alliance",
+    { "term": "Orgrimmar", "feilhort": ["orgrimar", "orgrimmer"] },
+    "Stormwind",
+    { "term": "Onyxia", "feilhort": ["onixia", "onik sia", "oniksia"] },
+    { "term": "Ragnaros", "feilhort": ["ragnarås"] },
+    "Illidan", "Arthas", "Sylvanas", "Thrall", "Jaina", "Deathwing",
+    { "term": "Naxxramas", "feilhort": ["naxramas", "naksramas", "nax ramas"] }, "Molten Core", "Icecrown Citadel", "Karazhan", "Ulduar",
+    "guild", "respawn", "trash", "gear", "item level", "talents", "WeakAuras", "addon"
+  ]
+}

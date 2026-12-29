@@ -1,0 +1,13 @@
+[workspace]
+members = ["kjerne", "src-tauri"]
+default-members = ["src-tauri"]
+resolver = "2"
+
+[profile.release]
+lto = "thin"
+codegen-units = 4
+strip = true
+
+# Lyddekoding og omsampling er ubrukelig tregt uten optimalisering.
+[profile.dev.package."*"]
+opt-level = 3

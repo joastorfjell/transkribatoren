@@ -1,0 +1,14 @@
+# Statisk CRT: programmet trenger ikke VC++ redistributable, og sherpa-onnx leveres
+# ferdigbygd med /MT, så alt må bruke samme kjøretid.
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]
+
+# whisper.cpp: bygg for vanlige x64-maskiner fra ca. 2013 og nyere (AVX2), ikke bare
+# for maskinen det bygges på. Ignoreres på Apple Silicon.
+[env]
+GGML_NATIVE = "OFF"
+GGML_AVX = "ON"
+GGML_AVX2 = "ON"
+GGML_FMA = "ON"
+GGML_F16C = "ON"
+GGML_BMI2 = "ON"

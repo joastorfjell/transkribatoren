@@ -1,0 +1,6 @@
+/target
+/.tools
+/models
+*.part
+/installer
+/src-tauri/gen

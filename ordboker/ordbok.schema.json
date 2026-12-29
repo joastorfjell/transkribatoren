@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Ordbok for Transkribatoren",
+  "type": "object",
+  "required": ["navn", "termer"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "navn": { "type": "string", "minLength": 1, "description": "Vises i nedtrekkslisten." },
+    "beskrivelse": { "type": "string", "maxLength": 250, "description": "Én setning om hva opptaket handler om, skrevet slik det ville stått i et referat." },
+    "talere": { "type": "array", "items": { "type": "string" }, "description": "Navn på personer som kan være med." },
+    "termer": {
+      "type": "array",
+      "description": "Viktigste først. De første 50–80 får modellen se på forhånd; feilhort virker for alle.",
+      "items": {
+        "oneOf": [
+          { "type": "string" },
+          {
+            "type": "object",
+            "required": ["term"],
+            "additionalProperties": false,
+            "properties": {
+              "term": { "type": "string", "description": "Riktig skrivemåte." },
+              "feilhort": { "type": "array", "items": { "type": "string" }, "description": "Feilskrivinger som alltid skal rettes til termen. Aldri vanlige ord." },
+              "forklaring": { "type": "string", "description": "Kun til menneskelig bruk." }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

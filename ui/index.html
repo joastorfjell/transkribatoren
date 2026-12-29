@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<title>Transkribatoren</title>
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<section id="hjem" class="side">
+  <header class="topp"><h1>Transkribatoren</h1><button id="aapne-ordboker">Ordbøker</button></header>
+  <div class="start">
+    <button id="ta-opp" class="stor"><b>Ta opp</b><span>Mikrofon, PC-lyd eller begge</span></button>
+    <button id="aapne-fil" class="stor"><b>Åpne fil</b><span>Lyd eller video. Du kan også slippe filen her.</span></button>
+  </div>
+  <h2>Tidligere</h2>
+  <ul id="liste"></ul>
+  <p id="tomt" class="dus" hidden>Ingen transkripsjoner ennå.</p>
+  <p class="dus bunn">Alt skjer på denne maskinen. Lyd og tekst ligger i <span id="datamappe"></span></p>
+</section>
+
+<section id="oppsett" class="side" hidden>
+  <header class="topp"><button data-hjem>← Tilbake</button></header>
+  <div class="kort">
+    <label>Tittel<input id="o-tittel"></label>
+    <audio id="o-lyd" controls preload="metadata"></audio>
+    <label>Ordbok
+      <span class="rad"><select id="o-ordbok"></select><button id="o-ordboker">Administrer</button></span>
+      <small>Gir modellen navn og faguttrykk på forhånd.</small>
+    </label>
+    <div class="rutenett">
+      <label>Språk<select id="o-sprak"><option value="no">Norsk bokmål</option><option value="nn">Norsk nynorsk</option><option value="en">Engelsk</option><option value="auto">Finn automatisk</option></select></label>
+      <label>Antall talere<select id="o-talere"><option value="0">Finn automatisk</option><option value="1">1 (ikke skill)</option></select><small>Velg antallet hvis du vet det. Det gir best resultat.</small></label>
+      <label>Språkmodell<select id="o-modell"></select><small id="o-modellhjelp"></small></label>
+      <label>Beregning<select id="o-gpu"><option value="1">Skjermkort (GPU)</option><option value="0">Prosessor (CPU)</option></select><small id="o-gpunavn"></small></label>
+    </div>
+    <p id="o-advarsel" class="varsel" hidden>Dette erstatter transkripsjonen som finnes, også rettelser og talernavn.</p>
+    <button id="o-start" class="hoved">Transkriber</button>
+  </div>
+</section>
+
+<section id="jobb" class="side" hidden>
+  <div class="kort">
+    <h1 id="j-tittel"></h1>
+    <label>Talegjenkjenning<progress id="j-tale" max="1"></progress></label>
+    <label id="j-talere-rad">Talerskilling<progress id="j-talere" max="1"></progress></label>
+    <p id="j-tid" class="dus"></p>
+    <div id="j-tekst" aria-live="off"></div>
+    <button id="j-avbryt">Avbryt</button>
+  </div>
+</section>
+
+<section id="editor" hidden>
+  <header class="topp">
+    <button data-hjem>← Tilbake</button>
+    <input id="e-tittel" aria-label="Tittel">
+    <span id="e-lagret" class="dus" role="status"></span>
+    <button id="e-igjen">Kjør på nytt</button>
+    <button id="e-eksport" class="hoved">Eksporter</button>
+  </header>
+  <div class="sok">
+    <input id="s-finn" placeholder="Søk" aria-label="Søk"><span id="s-antall" class="dus"></span>
+    <input id="s-erstatt" placeholder="Erstatt med" aria-label="Erstatt med">
+    <button id="s-alle">Erstatt alle</button>
+    <label class="kryss"><input type="checkbox" id="s-husk"> Husk i ordboken</label>
+    <span class="fyll"></span>
+    <button id="u-neste">Neste usikre</button>
+  </div>
+  <div class="arbeid">
+    <main id="tekst"></main>
+    <aside>
+      <h2>Talere</h2>
+      <ul id="talere"></ul>
+      <button id="t-ny">Legg til taler</button>
+      <small>Gi to talere samme navn for å slå dem sammen.</small>
+      <h2>Merking</h2>
+      <p><span class="ord usikker">Usikkert ord</span></p>
+      <p><span class="ord rettet">Rettet av ordboken</span></p>
+      <p><span class="ord forslag">Ligner på en term</span> (klikk)</p>
+      <h2>Taster</h2>
+      <p><kbd>Ctrl</kbd>+<kbd>Mellomrom</kbd> spill/pause</p>
+      <p><kbd>Ctrl</kbd>+klikk på et ord: spill derfra</p>
+      <p><kbd>Enter</kbd> del avsnittet</p>
+      <p><kbd>Backspace</kbd> først i avsnittet: slå sammen</p>
+      <p><kbd>Ctrl</kbd>+<kbd>Z</kbd> angre</p>
+    </aside>
+  </div>
+  <footer>
+    <audio id="lyd" preload="auto"></audio>
+    <button id="l-bak" title="5 sekunder tilbake">−5 s</button>
+    <button id="l-spill" class="hoved">Spill</button>
+    <span id="l-tid" class="tall">00:00</span>
+    <input id="l-pos" type="range" min="0" max="1" step="0.1" value="0" aria-label="Posisjon i lyden">
+    <span id="l-lengde" class="tall"></span>
+    <select id="l-fart" aria-label="Hastighet"><option>0.75</option><option selected value="1">1×</option><option value="1.25">1,25×</option><option value="1.5">1,5×</option><option value="2">2×</option></select>
+  </footer>
+</section>
+
+<dialog id="d-opptak">
+  <form method="dialog" id="op-valg">
+    <h2>Nytt opptak</h2>
+    <label>Tittel<input id="op-tittel"></label>
+    <label>Mikrofon<select id="op-mik"></select></label>
+    <label class="kryss"><input type="checkbox" id="op-pc"> Ta også opp lyden fra PC-en (Teams, Discord, spill)</label>
+    <small>Bruk hodetelefoner når du tar opp begge deler, ellers kommer de andre med to ganger.</small>
+    <div class="knapper"><button value="nei">Lukk</button><button id="op-start" class="hoved" value="ja">Start opptak</button></div>
+  </form>
+  <div id="op-gaar" hidden>
+    <h2>Tar opp</h2>
+    <p id="op-tid" class="klokke tall">00:00</p>
+    <meter id="op-niva" min="0" max="1" low="0.02"></meter>
+    <p id="op-varsel" class="varsel" hidden></p>
+    <div class="knapper"><button id="op-stopp" class="hoved">Stopp og gå videre</button></div>
+  </div>
+</dialog>
+
+<dialog id="d-ordbok">
+  <h2>Ordbøker</h2>
+  <div class="todelt">
+    <ul id="b-liste"></ul>
+    <div>
+      <textarea id="b-json" spellcheck="false" aria-label="Ordbok som JSON" placeholder="Lim inn JSON fra Claude her, eller velg en ordbok til venstre."></textarea>
+      <p id="b-feil" class="varsel" hidden></p>
+      <div class="knapper">
+        <button id="b-slett" hidden>Slett</button>
+        <span class="fyll"></span>
+        <button id="b-lagre" class="hoved">Lagre</button>
+      </div>
+    </div>
+  </div>
+  <div class="knapper">
+    <button id="b-oppskrift">Kopier oppskrift til Claude</button>
+    <button id="b-fil">Hent fra fil</button>
+    <button id="b-ny">Ny</button>
+    <span class="fyll"></span>
+    <button id="b-lukk">Lukk</button>
+  </div>
+</dialog>
+
+<dialog id="d-eksport">
+  <h2>Eksporter</h2>
+  <label>Format<select id="x-format"><option value="txt">Ren tekst (.txt)</option><option value="md">Markdown (.md)</option><option value="srt">Undertekster (.srt)</option><option value="json">JSON (.json)</option></select></label>
+  <label class="kryss" id="x-tidrad"><input type="checkbox" id="x-tid" checked> Ta med tidskoder</label>
+  <div class="knapper"><button id="x-lukk">Lukk</button><span class="fyll"></span><button id="x-kopier">Kopier teksten</button><button id="x-lagre" class="hoved">Lagre som fil</button></div>
+</dialog>
+
+<dialog id="d-spor"><p id="sp-tekst"></p><div class="knapper"><button id="sp-nei">Avbryt</button><button id="sp-ja" class="hoved"></button></div></dialog>
+<div id="meny" popover></div>
+<div id="beskjed" role="alert" hidden></div>
+<div id="slipp" hidden>Slipp filen for å åpne den</div>
+<script src="app.js"></script>
+</body>
+</html>
